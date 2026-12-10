@@ -1,1 +1,132 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学式カード</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #8dd9c0; }
+select, button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  margin: 6px;
+}
+.card {
+  background: white;
+  color: #14213d;
+  border-radius: 20px;
+  padding: 30px 15px;
+  margin: 20px auto;
+  max-width: 400px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.name { font-size: 22px; }
+.formula { font-size: 30px; margin: 20px; }
+.answer { font-size: 18px; color: #0f766e; }
+button { background: #8dd9c0; color: #14213d; }
+</style>
+</head>
+<body>
+
+<h1>🧪 化学式カード</h1>
+<p>高校化学・酸化還元＆酸塩基</p>
+
+<select id="category" onchange="resetCards()">
+<option value="all">全部</option>
+<option value="ox">酸化剤</option>
+<option value="red">還元剤</option>
+<option value="acid">酸・塩基</option>
+</select>
+
+<div class="card" onclick="flip()">
+<div id="name" class="name"></div>
+<div id="formula" class="formula"></div>
+<div id="answer" class="answer"></div>
+<p id="hint">タップして答えを見る</p>
+</div>
+
+<button onclick="prev()">← 前へ</button>
+<button onclick="flip()">答えを見る</button>
+<button onclick="next()">次へ →</button>
+
+<p id="count"></p>
+
+<script>
+const cards = [
+["ox","過マンガン酸カリウム","KMnO₄","MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O"],
+["ox","二クロム酸カリウム","K₂Cr₂O₇","Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O"],
+["ox","塩素","Cl₂","Cl₂ + 2e⁻ → 2Cl⁻"],
+["ox","濃硝酸","HNO₃","HNO₃ + H⁺ + e⁻ → NO₂ + H₂O"],
+["ox","希硝酸","HNO₃","HNO₃ + 3H⁺ + 3e⁻ → NO + 2H₂O"],
+["ox","熱濃硫酸","H₂SO₄","H₂SO₄ + 2H⁺ + 2e⁻ → SO₂ + 2H₂O"],
+["red","硫化水素","H₂S","H₂S → S + 2H⁺ + 2e⁻"],
+["red","シュウ酸","H₂C₂O₄","H₂C₂O₄ → 2CO₂ + 2H⁺ + 2e⁻"],
+["red","ヨウ化物イオン","I⁻","2I⁻ → I₂ + 2e⁻"],
+["red","鉄(II)イオン","Fe²⁺","Fe²⁺ → Fe³⁺ + e⁻"],
+["red","スズ(II)イオン","Sn²⁺","Sn²⁺ → Sn⁴⁺ + 2e⁻"],
+["ox","過酸化水素（酸化剤）","H₂O₂","H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O"],
+["red","過酸化水素（還元剤）","H₂O₂","H₂O₂ → O₂ + 2H⁺ + 2e⁻"],
+["acid","塩酸","HCl","HCl → H⁺ + Cl⁻"],
+["acid","硝酸","HNO₃","HNO₃ → H⁺ + NO₃⁻"],
+["acid","酢酸","CH₃COOH","CH₃COOH ⇄ H⁺ + CH₃COO⁻"],
+["acid","水酸化ナトリウム","NaOH","NaOH → Na⁺ + OH⁻"],
+["acid","アンモニア","NH₃","NH₃ + H₂O ⇄ NH₄⁺ + OH⁻"],
+["acid","中和反応","H⁺ + OH⁻","H⁺ + OH⁻ → H₂O"],
+["red","亜鉛","Zn","Zn → Zn²⁺ + 2e⁻"]
+];
+
+let deck = cards;
+let i = 0;
+let shown = false;
+
+function resetCards() {
+  let c = document.getElementById("category").value;
+  deck = c === "all" ? cards : cards.filter(x => x[0] === c);
+  i = 0;
+  shown = false;
+  render();
+}
+
+function render() {
+  document.getElementById("name").textContent = deck[i][1];
+  document.getElementById("formula").textContent = deck[i][2];
+  document.getElementById("answer").textContent =
+    shown ? deck[i][3] : "";
+  document.getElementById("hint").textContent =
+    shown ? "答え" : "タップして答えを見る";
+  document.getElementById("count").textContent =
+    (i + 1) + " / " + deck.length;
+}
+
+function flip() {
+  shown = !shown;
+  render();
+}
+function next() {
+  i = (i + 1) % deck.length;
+  shown = false;
+  render();
+}
+function prev() {
+  i = (i - 1 + deck.length) % deck.length;
+  shown = false;
+  render();
+}
+render();
+</script>
+
+</body>
+</html>
